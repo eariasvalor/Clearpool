@@ -34,14 +34,21 @@
   if (reduce || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("in"); });
   } else {
+    // Aparece al verse un 15%. Los elementos con .reveal-repeat se vuelven a
+    // ocultar cuando salen del todo de la pantalla, para animarse otra vez al
+    // volver; el resto se anima solo la primera vez.
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
+        var el = entry.target;
+        var repeat = el.classList.contains("reveal-repeat");
+        if (entry.intersectionRatio >= 0.15) {
+          el.classList.add("in");
+          if (!repeat) io.unobserve(el);
+        } else if (repeat && !entry.isIntersecting) {
+          el.classList.remove("in");
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: [0, 0.15] });
     reveals.forEach(function (el) { io.observe(el); });
   }
 

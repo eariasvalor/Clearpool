@@ -621,14 +621,30 @@ a { color: inherit; }
 .whatsapp-fab:focus-visible { outline: 3px solid var(--mar); outline-offset: 3px; }
 
 /* ---------- Reveal animation ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* Se usa una animacion (y no una transicion) para que el retraso solo afecte
+   a la aparicion: las transiciones propias de cada tarjeta, como la elevacion
+   al pasar el raton, siguen funcionando sin retraso. "backwards" mantiene la
+   tarjeta oculta durante el retraso; al terminar mandan los estilos normales. */
+/* El estado oculto solo se aplica mientras no ha aparecido. Antes, un
+   ".reveal.in { transform: none }" pisaba la elevacion de las tarjetas al
+   pasar el raton, que nunca llegaba a verse. */
+.reveal:not(.in) { opacity: 0; transform: translateY(22px); }
+.reveal.in {
+  animation: reveal-in 0.6s ease backwards;
+  animation-delay: var(--reveal-delay, 0s);
 }
-.reveal.in { opacity: 1; transform: none; }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+/* Las cifras de "Quienes somos" entran en pantalla a la vez: un retraso
+   escalonado hace que aparezcan una a una. */
+.stats .stat:nth-child(2) { --reveal-delay: 0.2s; }
+.stats .stat:nth-child(3) { --reveal-delay: 0.4s; }
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal:not(.in) { opacity: 1; transform: none; }
+  .reveal.in { animation: none; }
   .waterline svg path { animation: none; }
 }
 
