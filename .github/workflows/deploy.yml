@@ -24,10 +24,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Publica solo la web: sin las fotos originales que no se usan (~14 MB)
+      # ni los archivos internos del repositorio. Una pagina o recurso nuevo
+      # se publica sin tocar nada; solo hay que anadir aqui lo que NO deba salir.
+      - name: Build site folder
+        run: |
+          mkdir _site
+          tar -cf - \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./.kilo' \
+            --exclude='./.gitignore' \
+            --exclude='./README.md' \
+            --exclude='./_site' \
+            --exclude='./fondo.avif' \
+            --exclude='./fondo2.jpg' \
+            --exclude='./fondo3.jpg' \
+            --exclude='./fondo4.jpg' \
+            --exclude='./fondo5.jpg' \
+            . | tar -xf - -C _site
+          du -sh _site
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
