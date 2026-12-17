@@ -123,6 +123,12 @@ a { color: inherit; }
 .btn-whatsapp { background: #25D366; color: #06341a; }
 .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(37, 211, 102, 0.9); }
 
+/* Secundario sobre fondo claro (enlaces a otras paginas dentro del texto).
+   El principal es siempre .btn-sol; .btn-ghost es su equivalente sobre fondo
+   oscuro o foto; el verde queda solo para el boton de WhatsApp de cabecera. */
+.btn-outline { background: transparent; color: var(--mar); border-color: var(--mar); }
+.btn-outline:hover { background: var(--mar); color: #fff; }
+
 .btn-block { width: 100%; justify-content: center; }
 
 /* ---------- Header ---------- */
@@ -370,10 +376,9 @@ a { color: inherit; }
 /* ---------- About ---------- */
 .about-inner {
   display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 48px;
-  align-items: center;
+  gap: 40px;
 }
+.about-copy { max-width: 720px; }
 /* :not(.eyebrow) evita pisar el color y el margen del rotulo de seccion,
    que tambien es un <p> y perderia contra este selector por especificidad. */
 .about-copy p:not(.eyebrow) { color: var(--muted); margin: 0 0 16px; }
@@ -382,7 +387,8 @@ a { color: inherit; }
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
 }
 .stat {
   background: var(--mar);
@@ -398,7 +404,7 @@ a { color: inherit; }
   line-height: 1;
   color: var(--sol);
 }
-.stat-label { font-size: 0.92rem; color: rgba(248, 245, 239, 0.8); }
+.stat-label { display: block; margin-top: 8px; font-size: 0.92rem; color: rgba(245, 249, 250, 0.82); }
 
 /* ---------- Zone ---------- */
 .zone {
@@ -420,12 +426,6 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px 22px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.zone-place:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
-  border-color: transparent;
 }
 .zone-pin {
   flex: none;
@@ -486,7 +486,6 @@ a { color: inherit; }
   border: 1px solid var(--line);
   color: var(--mar);
 }
-.zone-chips li:nth-child(odd) { background: rgba(48, 168, 192, 0.1); }
 .zone-note { margin: 18px 0 0; font-size: 0.98rem; color: var(--muted); }
 .zone-note a { color: var(--agua-texto); font-weight: 600; text-underline-offset: 3px; }
 .zone-note a:hover { color: var(--mar); }
@@ -558,12 +557,13 @@ a { color: inherit; }
 .form-note.err { color: #b23b3b; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--mar); color: rgba(248, 245, 239, 0.82); padding: 48px 0; }
+.site-footer { background: var(--mar); color: rgba(245, 249, 250, 0.82); padding: 56px 0 40px; }
 .footer-inner { display: grid; gap: 22px; }
 .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .footer-brand .brand-logo-light { filter: brightness(0) invert(1); height: 46px; }
 .footer-brand p { margin: 0; max-width: 320px; }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.footer-nav .footer-heading { margin-bottom: 2px; }
 .footer-nav a { text-decoration: none; font-weight: 500; }
 .footer-nav a:hover { color: #fff; }
 .footer-heading {
@@ -572,14 +572,18 @@ a { color: inherit; }
   font-size: 0.8rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(248, 245, 239, 0.55);
+  color: rgba(245, 249, 250, 0.6);
   margin: 0 0 10px;
 }
 .footer-services ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .footer-services a { text-decoration: none; font-weight: 500; }
 .footer-services a:hover { color: #fff; }
-.footer-services [aria-current="page"] { color: rgba(248, 245, 239, 0.5); }
-.footer-legal { margin: 0; font-size: 0.85rem; color: rgba(248, 245, 239, 0.6); border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; }
+.footer-services [aria-current="page"] { color: rgba(245, 249, 250, 0.5); }
+.footer-legal { grid-column: 1 / -1; margin: 0; font-size: 0.85rem; color: rgba(245, 249, 250, 0.62); border-top: 1px solid rgba(255,255,255,0.14); padding-top: 18px; }
+
+@media (min-width: 900px) {
+  .footer-inner { grid-template-columns: 1.3fr 0.8fr 1.4fr; column-gap: 48px; row-gap: 36px; }
+}
 
 /* ---------- CTA flotante de WhatsApp ---------- */
 .whatsapp-fab {
@@ -614,8 +618,10 @@ a { color: inherit; }
 .page-hero {
   background: linear-gradient(160deg, var(--mar) 0%, var(--mar-2) 100%);
   color: var(--espuma);
-  padding: clamp(36px, 6vw, 64px) 0 clamp(52px, 8vw, 88px);
+  /* Sin relleno inferior: lo pone la ola (.waterline), igual que en la home. */
+  padding: clamp(36px, 6vw, 64px) 0 0;
 }
+.page-hero .waterline { margin-top: clamp(40px, 6vw, 64px); }
 .breadcrumb { margin: 0 0 20px; font-size: 0.85rem; }
 .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .breadcrumb li + li::before { content: "›"; margin-right: 8px; opacity: 0.6; }
@@ -717,6 +723,19 @@ a { color: inherit; }
   .nav a { white-space: nowrap; }
   .header-cta { display: none; }
   .whatsapp-fab { display: grid; }
+  .hero-actions { margin-bottom: 36px; }
+  /* Hueco para el boton flotante de WhatsApp, que tapaba el texto legal. */
+  .site-footer { padding-bottom: 96px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  /* Tres columnas compactas en vez de un flex que dejaba el tercero solo. */
+  .hero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 20px; }
+  .hero-facts strong { font-size: 1.05rem; line-height: 1.2; }
+  .hero-facts span { font-size: 0.78rem; line-height: 1.35; margin-top: 4px; }
+  .stats { grid-template-columns: 1fr; gap: 12px; }
+  /* Columna fija para la cifra: asi las tres etiquetas arrancan alineadas. */
+  .stat { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; gap: 12px; padding: 18px 22px; }
+  .stat-num { font-size: 1.9rem; }
+  .stat-label { margin-top: 0; }
   .service-grid { grid-template-columns: 1fr; }
   .quote-inner { flex-direction: column; align-items: flex-start; }
   .quote-inner .btn { width: 100%; justify-content: center; }
