@@ -8,6 +8,12 @@
   --olivo: #25D366;     /* verde WhatsApp */
   --sol: #46a9c3;       /* teal claro (resaltado) */
   --agua-hero: #6ad0e6; /* turquesa claro, legible sobre la foto del hero */
+  /* Turquesa oscurecido para TEXTO sobre fondos claros: --agua (#30A8C0) da
+     2,8:1 sobre blanco y no llega al 4,5:1 de WCAG AA. Este da 5,3:1 sobre
+     blanco y 4,6:1 sobre --arena. --agua queda para iconos, fondos y bordes. */
+  --agua-texto: #197689;
+  --tinta-sobre-agua: #0c2a33; /* texto sobre fondo --agua: 5,4:1 */
+  --ok: #17753d;        /* mensajes de exito: el verde WhatsApp da 2:1 sobre blanco */
   --espuma: #f5f9fa;    /* blanco frío */
   --tinta: #2d2d2d;
   --muted: #666666;
@@ -65,7 +71,7 @@ a { color: inherit; }
   letter-spacing: 0.18em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--agua);
+  color: var(--agua-texto);
   margin: 0 0 14px;
 }
 /* Sobre la foto va casi blanco: es texto pequeno y el turquesa de marca
@@ -97,7 +103,13 @@ a { color: inherit; }
 }
 .btn:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
 
-.btn-sol { background: var(--agua); color: #ffffff; }
+.btn-sol {
+  background: var(--agua);
+  /* Texto oscuro: el blanco sobre --agua da 2,8:1. Sin text-shadow, que el
+     hero hereda a todo su contenido y emborronaria el texto oscuro. */
+  color: var(--tinta-sobre-agua);
+  text-shadow: none;
+}
 .btn-sol:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(48, 168, 192, 0.9); }
 
 .btn-dark { background: var(--mar); color: #fff; }
@@ -264,7 +276,7 @@ a { color: inherit; }
 .section { padding: clamp(64px, 10vw, 110px) 0; }
 .section-head { max-width: 620px; margin-bottom: 48px; }
 .section-lead { color: var(--muted); font-size: 1.08rem; margin: 0; }
-.section-lead a { color: var(--agua); font-weight: 600; text-underline-offset: 3px; }
+.section-lead a { color: var(--agua-texto); font-weight: 600; text-underline-offset: 3px; }
 .section-lead a:hover { color: var(--mar); }
 
 /* ---------- Services ---------- */
@@ -282,6 +294,11 @@ a { color: inherit; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 30px 26px;
+  /* Columna flexible: el enlace se empuja al fondo (margin-top: auto) para
+     que quede a la misma altura en todas las tarjetas de una fila. */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .service-card:hover {
@@ -309,7 +326,7 @@ a { color: inherit; }
 .service-link {
   text-decoration: none;
   font-weight: 600;
-  color: var(--agua);
+  color: var(--agua-texto);
   font-size: 0.92rem;
 }
 .service-link:hover { color: var(--mar); }
@@ -320,7 +337,7 @@ a { color: inherit; }
 .service-link:focus-visible { outline: none; }
 .service-card:has(.service-link:focus-visible) { outline: 3px solid var(--agua); outline-offset: 3px; }
 /* Enlace de las tarjetas que llevan a una pagina propia, no al formulario. */
-.service-link-page { display: inline-flex; align-items: center; gap: 6px; }
+.service-link-page { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; }
 
 /* ---------- Quote band ---------- */
 .quote-band {
@@ -471,7 +488,7 @@ a { color: inherit; }
 }
 .zone-chips li:nth-child(odd) { background: rgba(48, 168, 192, 0.1); }
 .zone-note { margin: 18px 0 0; font-size: 0.98rem; color: var(--muted); }
-.zone-note a { color: var(--agua); font-weight: 600; text-underline-offset: 3px; }
+.zone-note a { color: var(--agua-texto); font-weight: 600; text-underline-offset: 3px; }
 .zone-note a:hover { color: var(--mar); }
 
 /* ---------- Contact ---------- */
@@ -496,7 +513,7 @@ a { color: inherit; }
   align-items: center;
 }
 .contact-list a { text-decoration: none; font-weight: 600; color: var(--mar); }
-.contact-list a:hover { color: var(--agua); }
+.contact-list a:hover { color: var(--agua-texto); }
 .contact-ico {
   flex: none;
   display: grid;
@@ -537,7 +554,7 @@ a { color: inherit; }
 }
 .field textarea { resize: vertical; }
 .form-note { margin: 0; font-size: 0.9rem; font-weight: 500; min-height: 1.2em; }
-.form-note.ok { color: var(--olivo); }
+.form-note.ok { color: var(--ok); }
 .form-note.err { color: #b23b3b; }
 
 /* ---------- Footer ---------- */
@@ -622,7 +639,10 @@ a { color: inherit; }
 }
 .section-alt { background: var(--arena); }
 
-.prose { max-width: 760px; }
+/* El ancho de lectura se limita en los hijos y no en el contenedor: asi el
+   texto arranca en el mismo borde que el titulo del hero y la banda final,
+   en vez de centrarse y quedar desplazado respecto a ellos. */
+.prose > * { max-width: 760px; }
 .prose p { color: var(--muted); margin: 0 0 16px; }
 .prose strong { color: var(--tinta); }
 .prose h3 {
@@ -690,8 +710,11 @@ a { color: inherit; }
   .waterline svg { height: 52px; }
 }
 @media (max-width: 680px) {
-  .header-inner { flex-wrap: wrap; height: auto; padding: 10px 0; row-gap: 6px; }
-  .nav { order: 3; width: 100%; justify-content: center; gap: 18px; }
+  .header-inner { flex-wrap: wrap; height: auto; padding-block: 10px; row-gap: 6px; }
+  /* Con el margen lateral recuperado quedan ~340px: space-between y nowrap
+     evitan que "Quienes somos" se parta en dos lineas. */
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 12px; }
+  .nav a { white-space: nowrap; }
   .header-cta { display: none; }
   .whatsapp-fab { display: grid; }
   .service-grid { grid-template-columns: 1fr; }
@@ -699,4 +722,9 @@ a { color: inherit; }
   .quote-inner .btn { width: 100%; justify-content: center; }
   .waterline { margin-top: 40px; }
   .waterline svg { height: 34px; }
+}
+/* Moviles muy estrechos (320-400px): los cuatro enlaces no caben a 16px. */
+@media (max-width: 400px) {
+  .container { padding-inline: 16px; }
+  .nav { font-size: 0.9rem; gap: 8px; }
 }
