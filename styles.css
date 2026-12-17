@@ -722,9 +722,52 @@ a { color: inherit; }
 .faq-item summary:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; }
 .faq-item p { margin: 0 0 18px; }
 
+/* ---------- Otros servicios (final de cada landing) ---------- */
+/* Fondo blanco con linea superior: la seccion anterior puede ser clara o
+   alterna segun la pagina, y la banda de presupuesto que sigue es --arena. */
+.other-services { background: #fff; border-top: 1px solid var(--line); }
+.other-services .section-title { margin-bottom: 28px; }
+.other-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.other-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--espuma);
+  text-decoration: none;
+  color: var(--mar);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.other-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+.other-card:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; }
+.other-icon {
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: rgba(48, 168, 192, 0.12);
+  color: var(--agua);
+}
+.other-icon svg { width: 30px; height: 30px; }
+.other-name { font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.other-arrow { margin-top: auto; color: var(--agua-texto); font-weight: 600; }
+.other-all { margin: 28px 0 0; }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .service-grid { grid-template-columns: repeat(2, 1fr); }
+  .other-grid { grid-template-columns: repeat(3, 1fr); }
   .about-inner,
   .zone-layout,
   .contact-inner { grid-template-columns: 1fr; gap: 32px; }
@@ -755,6 +798,11 @@ a { color: inherit; }
   .stat-num { font-size: 1.9rem; }
   .stat-label { margin-top: 0; }
   .service-grid { grid-template-columns: 1fr; }
+  /* En movil, fila compacta: icono, nombre y flecha en linea. */
+  .other-grid { grid-template-columns: 1fr; gap: 10px; }
+  .other-card { flex-direction: row; align-items: center; padding: 14px 16px; }
+  .other-arrow { margin: 0 0 0 auto; }
+  .other-all .btn { width: 100%; justify-content: center; }
   .quote-inner { flex-direction: column; align-items: flex-start; }
   .quote-inner .btn { width: 100%; justify-content: center; }
   .waterline { margin-top: 40px; }
