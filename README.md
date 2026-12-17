@@ -1,47 +1,47 @@
 # ClearPool and Garden Services
 
-Web de [clearpool.es](https://clearpool.es): mantenimiento de piscinas y jardines en Jávea, Moraira y Teulada (Marina Alta).
+Website for [clearpool.es](https://clearpool.es): pool and garden maintenance in Jávea, Moraira and Teulada (Marina Alta, Spain).
 
-Es una web estática (HTML, CSS y JavaScript, sin dependencias ni paso de compilación), publicada en GitHub Pages.
+It is a static site (HTML, CSS and JavaScript, with no dependencies and no build step), hosted on GitHub Pages. The site content is in Spanish.
 
-## Estructura
+## Structure
 
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `index.html` | Home: hero, servicios, quiénes somos, zona y formulario de contacto |
-| `*-javea/index.html` | Una landing por servicio (piscinas, jardines, poda de palmeras, parcelas, comunidades y segundas residencias) |
-| `styles.css` | Todos los estilos, compartidos por todas las páginas |
-| `script.js` | Efecto del hero, animaciones al hacer scroll y envío del formulario por WhatsApp |
-| `fonts/` | Montserrat y Open Sans alojadas en la propia web, con su licencia OFL |
-| `sitemap.xml`, `robots.txt` | Para buscadores |
-| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.jpg` | Iconos e imagen para compartir en redes |
+| `index.html` | Home page: hero, services, about us, service area and contact form |
+| `*-javea/index.html` | One landing page per service (pools, gardens, palm tree pruning, plot clearing, residential communities and second homes) |
+| `styles.css` | All styles, shared by every page |
+| `script.js` | Hero effect, scroll animations and sending the contact form via WhatsApp |
+| `fonts/` | Self-hosted Montserrat and Open Sans, with their OFL licences |
+| `sitemap.xml`, `robots.txt` | For search engines |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-image.jpg` | Icons and the social sharing image |
 
-`fondo.avif`, `fondo2.jpg` y `fondo3.jpg`–`fondo5.jpg` son fotos originales que no se usan; se guardan en el repo pero no se publican.
+`fondo.avif`, `fondo2.jpg` and `fondo3.jpg`–`fondo5.jpg` are unused original photos; they are kept in the repo but not published.
 
-## Ver la web en local
+## Run the site locally
 
-Desde la carpeta del repo:
+From the repo folder:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-y abre <http://localhost:8000>. Hace falta un servidor (y no abrir el archivo directamente) porque las landings usan rutas que empiezan por `/`.
+then open <http://localhost:8000>. You need a server (rather than opening the file directly) because the landing pages use paths that start with `/`.
 
-## Publicar cambios
+## Publishing changes
 
-Todo lo que llega a `main` se publica solo con el workflow `.github/workflows/deploy.yml`. Copia la web a `_site` sin las fotos que no se usan ni los archivos internos del repo, y la sube a GitHub Pages.
+Everything merged into `main` is published automatically by the `.github/workflows/deploy.yml` workflow. It copies the site into `_site`, leaving out the unused photos and the repo's internal files, and uploads it to GitHub Pages.
 
-En **Settings → Pages**, el origen (**Source**) debe ser **GitHub Actions**. Si está en «Deploy from a branch», GitHub publica además el repo entero.
+In **Settings → Pages**, the **Source** must be **GitHub Actions**. If it is set to "Deploy from a branch", GitHub also publishes the whole repo.
 
-### Al cambiar `styles.css` o `script.js`
+### When you change `styles.css` or `script.js`
 
-Sube el número de versión en el enlace de **las 7 páginas** (por ejemplo, `styles.css?v=23` → `styles.css?v=24`). Si no, los navegadores pueden seguir mostrando la versión anterior que tienen guardada.
+Bump the version number in the link on **all 7 pages** (for example, `styles.css?v=23` → `styles.css?v=24`). Otherwise browsers may keep showing the old cached version.
 
-## Añadir un servicio nuevo
+## Adding a new service
 
-1. Copia la carpeta de una landing (por ejemplo, `poda-palmeras-javea/`) con el nuevo nombre y cambia el contenido, el `<title>`, la descripción y las URLs de `canonical` y `og:url`.
-2. Añade su tarjeta en la sección de servicios de `index.html`.
-3. Añade el enlace en la lista «Servicios en detalle» del pie de **todas** las páginas.
-4. Añade su tarjeta en el bloque «Otros servicios en Jávea» de las demás landings.
-5. Añade la URL en `sitemap.xml`.
+1. Copy a landing page folder (for example, `poda-palmeras-javea/`) under the new name and update its content, `<title>`, description and the `canonical` and `og:url` URLs.
+2. Add its card to the services section of `index.html`.
+3. Add its link to the "Servicios en detalle" list in the footer of **every** page.
+4. Add its card to the "Otros servicios en Jávea" block on the other landing pages.
+5. Add its URL to `sitemap.xml`.
