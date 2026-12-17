@@ -386,7 +386,7 @@ a { color: inherit; }
 /* ---------- Zone ---------- */
 .zone {
   background: var(--espuma);
-  background-image: radial-gradient(circle at 88% 12%, rgba(48, 168, 192, 0.16), transparent 46%);
+  background-image: radial-gradient(circle at 88% 12%, rgba(48, 168, 192, 0.16), transparent 80%);
 }
 .zone-layout {
   display: grid;
