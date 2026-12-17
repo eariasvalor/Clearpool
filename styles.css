@@ -1,3 +1,21 @@
+/* Fuentes alojadas en la propia web (antes, Google Fonts): un archivo variable
+   por familia con solo el subconjunto latino y los pesos que se usan.
+   Licencia SIL OFL 1.1, en fonts/OFL-*.txt. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("fonts/montserrat-latin-600-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/open-sans-latin-400-700.woff2") format("woff2");
+}
+
 :root {
   /* Paleta real de clearpoolandgardenservice.com (Divi) */
   --mar: #244c5a;       /* teal 900 - profundo */
@@ -5,8 +23,8 @@
   --agua: #30A8C0;      /* teal 500 - marca */
   --agua-2: #46a9c3;    /* teal 400 - claro */
   --arena: #e9f2f4;     /* tinta teal claro */
-  --olivo: #25D366;     /* verde WhatsApp */
-  --sol: #46a9c3;       /* teal claro (resaltado) */
+  --whatsapp: #25D366;  /* verde de marca de WhatsApp: solo para sus botones */
+  --whatsapp-tinta: #06341a; /* texto sobre --whatsapp */
   --agua-hero: #6ad0e6; /* turquesa claro, legible sobre la foto del hero */
   /* Turquesa oscurecido para TEXTO sobre fondos claros: --agua (#30A8C0) da
      2,8:1 sobre blanco y no llega al 4,5:1 de WCAG AA. Este da 5,3:1 sobre
@@ -101,7 +119,7 @@ a { color: inherit; }
   cursor: pointer;
   transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
-.btn:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+.btn:focus-visible { outline: 3px solid var(--agua-2); outline-offset: 2px; }
 
 .btn-sol {
   background: var(--agua);
@@ -120,7 +138,7 @@ a { color: inherit; }
 .btn-ghost { background: rgba(12, 38, 48, 0.30); color: #fff; border-color: rgba(255, 255, 255, 0.65); }
 .btn-ghost:hover { background: rgba(12, 38, 48, 0.48); border-color: #fff; }
 
-.btn-whatsapp { background: #25D366; color: #06341a; }
+.btn-whatsapp { background: var(--whatsapp); color: var(--whatsapp-tinta); }
 .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(37, 211, 102, 0.9); }
 
 /* Secundario sobre fondo claro (enlaces a otras paginas dentro del texto).
@@ -402,7 +420,7 @@ a { color: inherit; }
   font-weight: 800;
   font-size: 2.2rem;
   line-height: 1;
-  color: var(--sol);
+  color: var(--agua-2);
 }
 .stat-label { display: block; margin-top: 8px; font-size: 0.92rem; color: rgba(245, 249, 250, 0.82); }
 
@@ -596,8 +614,8 @@ a { color: inherit; }
   height: 56px;
   border-radius: 50%;
   place-items: center;
-  background: #25D366;
-  color: #06341a;
+  background: var(--whatsapp);
+  color: var(--whatsapp-tinta);
   box-shadow: 0 10px 24px -8px rgba(6, 52, 26, 0.6);
 }
 .whatsapp-fab:focus-visible { outline: 3px solid var(--mar); outline-offset: 3px; }
