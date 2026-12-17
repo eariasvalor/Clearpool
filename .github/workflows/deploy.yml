@@ -35,6 +35,7 @@ jobs:
             --exclude='./.github' \
             --exclude='./.kilo' \
             --exclude='./.gitignore' \
+            --exclude='./README.md' \
             --exclude='./_site' \
             --exclude='./fondo.avif' \
             --exclude='./fondo2.jpg' \
