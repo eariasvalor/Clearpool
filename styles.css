@@ -627,6 +627,10 @@ a { color: inherit; }
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 .reveal.in { opacity: 1; transform: none; }
+/* Las cifras de "Quienes somos" entran en pantalla a la vez: un retraso
+   escalonado hace que aparezcan una a una. */
+.stats .stat:nth-child(2) { transition-delay: 0.2s; }
+.stats .stat:nth-child(3) { transition-delay: 0.4s; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .waterline svg path { animation: none; }
