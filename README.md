@@ -1,4 +1,4 @@
-# ClearPool and Garden Service
+# ClearPool and Garden Services
 
 Web de [clearpool.es](https://clearpool.es): mantenimiento de piscinas y jardines en Jávea, Moraira y Teulada (Marina Alta).
 
