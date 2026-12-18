@@ -1,33 +1,6 @@
 (function () {
   "use strict";
 
-  // Solo la foto se mantiene fija; el texto y la ola scrollean juntos con la
-  // pagina, para que la distancia entre ambos no cambie al bajar.
-  var heroBg = document.querySelector(".hero-bg");
-  var heroInner = document.querySelector(".hero-inner");
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ((heroBg || heroInner) && !reduceMotion) {
-    var ticking = false;
-    function updateScroll() {
-      var y = window.pageYOffset || document.documentElement.scrollTop;
-      // La foto se mantiene fija en el viewport (contra-resta el scroll)
-      if (heroBg) heroBg.style.transform = "translate3d(0," + y + "px,0)";
-      var heroH = (heroInner ? heroInner.offsetHeight : 600) + 240;
-      // Sin desplazamiento vertical: solo se atenua al salir de pantalla.
-      if (heroInner) {
-        heroInner.style.opacity = String(Math.max(0, 1 - y / heroH));
-      }
-      ticking = false;
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateScroll);
-        ticking = true;
-      }
-    }, { passive: true });
-    updateScroll();
-  }
-
   // Reveal on scroll
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reveals = document.querySelectorAll(".reveal");
