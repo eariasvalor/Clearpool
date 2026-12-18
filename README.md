@@ -50,7 +50,7 @@ Bump the version number in the link on **all 7 pages** (for example, `styles.css
 
 The tokens live at the top of `styles.css`:
 
-- **Colour (3):** `--cal` #f2ede3 (background), `--tinta` #12302e (text), `--teja` #b33d14 (accent). Lines, alternate backgrounds and secondary text are mixes of these three.
+- **Colour (3):** `--blanco` #ffffff (background), `--tinta` #0e2a47 (text), `--azul` #1e56a0 (accent). Lines, alternate backgrounds and secondary text are mixes of these three.
 - **Type scale:** perfect fourth (×1.333) on 17 px: 13 · 15 · 17 · 23 · 30 · 40 · 54 · 72 · 127 px (`--fs-xs` … `--fs-4xl`); the larger steps are fluid with `clamp()`.
 - **Spacing:** 4 px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px (`--s-1` … `--s-10`).
 - Facts the business has not provided yet are marked with `<span class="pendiente">Pendiente</span>`.
